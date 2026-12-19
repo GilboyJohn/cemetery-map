@@ -1,0 +1,73 @@
+.finder {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.65fr);
+  gap: 5%;
+}
+.map {
+  border-radius: 26px;
+  overflow: hidden;
+  background: #cde2b7;
+}
+.map svg {
+  width: 100%;
+  display: block;
+}
+.result {
+  border-top: 1px solid var(--line);
+  padding-top: 1rem;
+}
+.result strong {
+  font-size: 1.3rem;
+  color: #205781;
+}
+ol {
+  padding-left: 1.15rem;
+  margin: 0;
+}
+li + li {
+  margin-top: 0.5rem;
+}
+.finder aside {
+  position: sticky;
+  top: 1rem;
+  align-self: start;
+}
+.finder section h2 {
+  margin: 0.4rem 0;
+}
+.finder .item .secondary {
+  min-height: 42px;
+  padding: 0.5rem 0.7rem;
+}
+@media (max-width: 900px) {
+  .finder {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+  .finder aside {
+    position: static;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .trail {
+    stroke-dasharray: 750;
+    animation: trace 0.8s ease-out;
+  }
+  .pin {
+    animation: drop 0.45s 0.35s both;
+  }
+  @keyframes trace {
+    from {
+      stroke-dashoffset: 750;
+    }
+    to {
+      stroke-dashoffset: 0;
+    }
+  }
+  @keyframes drop {
+    from {
+      opacity: 0;
+      transform: translateY(-25px);
+    }
+  }
+}
