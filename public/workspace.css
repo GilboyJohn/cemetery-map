@@ -71,3 +71,79 @@ li + li {
     }
   }
 }
+
+.register {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.register > li {
+  margin: 0;
+}
+.office {
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+}
+.request {
+  padding-block: 1rem;
+}
+.request + .request,
+.office details {
+  border-block-start: 1px solid var(--line);
+}
+.office summary {
+  padding-block: 0.8rem;
+  font-weight: 750;
+  color: var(--accent);
+  cursor: pointer;
+}
+.office-reply {
+  padding: 0.75rem 1rem;
+  border-radius: 12px;
+  background: var(--soft);
+}
+.office-reply small {
+  color: var(--text);
+}
+.decision,
+.amendment {
+  padding: 0;
+  margin: 0;
+  min-width: 0;
+  border: none;
+}
+.decision legend,
+.amendment legend {
+  padding: 0;
+  font-weight: 750;
+}
+.decision label {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  min-height: 3rem;
+  cursor: pointer;
+}
+.decision input {
+  flex: none;
+  width: 1.25rem;
+  height: 1.25rem;
+  margin: 0;
+}
+.amendment > * + * {
+  margin-block-start: 0.8rem;
+}
+.paired {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 8rem), 1fr));
+  align-items: end;
+  gap: 1rem;
+}
+form[data-form='correction'] button,
+form[data-form='resolve'] button {
+  min-height: 3rem;
+}
+@media (max-width: 900px) {
+  .office {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
