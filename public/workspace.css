@@ -1,51 +1,442 @@
+body[data-name='Himbing'] {
+  --bg: #f5f7f1;
+  --line: #d4dfd3;
+  --text: #163c32;
+  --muted: #4d685d;
+}
 .finder {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.65fr);
-  gap: 5%;
+  grid-template-columns: minmax(0, 0.87fr) minmax(0, 1.42fr);
+  grid-template-rows: auto 1fr;
+  column-gap: clamp(1.4rem, 4vw, 3.7rem);
+  row-gap: 1.75rem;
 }
-.map {
-  border-radius: 26px;
-  overflow: hidden;
-  background: #cde2b7;
+.lookup {
+  padding-top: 0.72rem;
 }
-.map svg {
-  width: 100%;
+.lookup h1,
+.route-sheet h1,
+.portal h1 {
+  font-weight: 740;
+  font-size: clamp(1.92rem, 1rem + 2.3vw, 3.12rem);
+  line-height: 1.14;
+  letter-spacing: -0.048em;
+}
+.lookup p {
+  margin-top: 0.65rem;
+  font-size: 1.03rem;
+}
+.lookup form {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: white;
+  border: 1px solid #80988c;
+  padding: 6px 6px 6px 1.05rem;
+  border-radius: 18px;
+  margin-top: 1.4rem;
+}
+.lookup form:focus-within {
+  box-shadow: 0 0 0 3px var(--soft);
+  border-color: var(--accent);
+}
+.lookup form input {
+  border: none;
+  padding: 0.65rem 0.2rem;
+  flex: 1;
+  min-width: 0;
+}
+.lookup .primary {
+  min-height: 46px;
+}
+.lookup svg {
+  color: var(--muted);
+}
+.matches h2,
+.route-sheet h2,
+.office h2 {
+  font-size: 1.34rem;
+}
+.matches > .between {
+  margin-bottom: 0.3rem;
+}
+.memorial-entry {
+  padding: 0.96rem 0;
+  gap: 0.5rem;
+}
+.memorial-entry h3,
+.office .item h3 {
+  font-size: 1.09rem;
+  line-height: 1.5;
+}
+.memorial-entry small,
+.office .item small {
+  font-size: 0.87rem;
   display: block;
+  margin-top: 0.1rem;
 }
-.result {
-  border-top: 1px solid var(--line);
-  padding-top: 1rem;
+.memorial-entry .secondary {
+  background: none;
+  border: 1px solid transparent;
+  padding: 0.55rem 0.68rem;
+  min-height: 44px;
+  gap: 0.38rem;
+  color: var(--accent);
 }
-.result strong {
-  font-size: 1.3rem;
-  color: #205781;
+.memorial-entry .secondary:hover,
+.memorial-entry .secondary:focus-visible {
+  background: var(--soft);
+  border-color: var(--line);
 }
-ol {
-  padding-left: 1.15rem;
-  margin: 0;
-}
-li + li {
-  margin-top: 0.5rem;
-}
-.finder aside {
+#plan {
+  grid-row: 1/3;
+  grid-column: 2;
+  min-width: 0;
+  align-self: start;
   position: sticky;
   top: 1rem;
-  align-self: start;
+  display: grid;
+  gap: 0.75rem;
 }
-.finder section h2 {
-  margin: 0.4rem 0;
+.plan-head {
+  align-items: center;
 }
-.finder .item .secondary {
-  min-height: 42px;
-  padding: 0.5rem 0.7rem;
+.plan-head h2 {
+  font-size: 1.37rem;
 }
-@media (max-width: 900px) {
-  .finder {
+.plan-head p,
+.map-note {
+  font-size: 0.88rem;
+  color: var(--muted);
+  font-weight: 600;
+}
+.plan-head p {
+  margin-top: 0.2rem;
+}
+.plan-head .secondary {
+  border-radius: 24px;
+  min-height: 44px;
+  padding: 0.5rem 1rem;
+  font-size: 0.89rem;
+}
+.map-note {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+}
+.map-frame {
+  overflow: auto;
+  position: relative;
+  border-radius: 24px;
+  isolation: isolate;
+  max-height: none;
+}
+.map-frame[data-zoom='true'] {
+  max-height: min(68vh, 580px);
+}
+.map-frame[data-zoom='true'] .map {
+  width: 155%;
+  min-width: 640px;
+}
+.map {
+  width: 100%;
+  position: relative;
+  background: #d6e6b9;
+}
+.map svg,
+.portal-map svg {
+  display: block;
+  width: 100%;
+}
+.garden-label {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  min-height: 34px;
+  padding: 0.3rem 0.9rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: #fffef5;
+  border-radius: 20px;
+  color: #214837;
+  font-weight: 800;
+  font-size: clamp(0.82rem, 1.1vw, 1rem);
+  border: 1px solid #dae1c9;
+}
+button.garden-label:after {
+  content: '';
+  position: absolute;
+  inset: -6px;
+}
+button.garden-label[aria-pressed='true'],
+button.garden-label:hover {
+  background: var(--accent);
+  color: white;
+}
+button.garden-label:active {
+  transform: translate(-50%, -49%);
+}
+.garden-0,
+.garden-2 {
+  left: 28.4%;
+}
+.garden-1,
+.garden-3 {
+  left: 71.6%;
+}
+.garden-0,
+.garden-1 {
+  top: 18.9%;
+}
+.garden-2,
+.garden-3 {
+  top: 58.6%;
+}
+.guided {
+  grid-template-rows: auto;
+}
+.guided #plan {
+  grid-row: 1;
+}
+.life {
+  font-size: 1.3rem;
+  color: var(--muted);
+}
+.address {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr 1fr;
+  margin: 0;
+  background: var(--accent);
+  color: white;
+  border-radius: 18px;
+  padding: 1.1rem 0;
+}
+.address > div {
+  padding: 0 1.1rem;
+  border-right: 1px solid #ffffff55;
+}
+.address > div:last-child {
+  border: 0;
+}
+.address dt {
+  font-size: 0.86rem;
+  font-weight: 620;
+}
+.address dd {
+  font:
+    740 1.45rem/1.55 Display,
+    Georgia,
+    serif;
+  margin: 0;
+}
+.start {
+  display: flex;
+  align-items: end;
+  gap: 0.7rem;
+  margin-block: 0.5rem;
+}
+.start label {
+  flex: 1;
+}
+.start button {
+  min-height: 49px;
+}
+.walk {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  gap: 0.8rem;
+  counter-reset: step;
+}
+.walk li {
+  counter-increment: step;
+  display: flex;
+  gap: 0.9rem;
+  align-items: start;
+}
+.walk li:before {
+  content: counter(step);
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 1.8rem;
+  height: 1.8rem;
+  background: var(--soft);
+  border-radius: 50%;
+  font-weight: 760;
+}
+.office {
+  grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr);
+}
+.office .inbox {
+  padding: 1.3rem 0;
+  gap: 0.9rem;
+}
+.office .inbox h2 {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+.office .inbox h2 span {
+  font:
+    0.95rem Body,
+    sans-serif;
+  font-weight: 750;
+  background: var(--soft);
+  border-radius: 18px;
+  padding: 0.35rem 0.66rem;
+}
+.office details summary {
+  cursor: pointer;
+  font-weight: 760;
+  padding: 0.85rem 0;
+}
+.registry-search {
+  grid-template-columns: 1.6fr 1fr auto;
+  gap: 0.6rem;
+  align-items: end;
+  padding: 0.8rem 0;
+  border-bottom: 1px solid var(--line);
+}
+.registry-search button {
+  min-height: 50px;
+}
+.registry-search label:last-child {
+  display: flex;
+  gap: 0.6rem;
+  align-items: center;
+  grid-column: 1/-1;
+  min-height: 44px;
+}
+.registry-search input[type='checkbox'] {
+  width: 1.15rem;
+  height: 1.15rem;
+}
+.portal {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem;
+  align-items: center;
+  background: white;
+  border-radius: 26px;
+  overflow: hidden;
+}
+.portal > .stack {
+  padding: clamp(1.25rem, 3vw, 3rem);
+}
+.portal h2 {
+  font-size: 1.3rem;
+  margin-top: 0.6rem;
+}
+.portal-map {
+  overflow: hidden;
+  align-self: stretch;
+}
+.portal-map svg {
+  height: 100%;
+  min-width: 520px;
+  background: #d6e6b9;
+}
+@media (max-width: 930px) {
+  .finder,
+  .portal {
     grid-template-columns: 1fr;
-    gap: 2rem;
+    gap: 1.25rem;
   }
-  .finder aside {
-    position: static;
+  .finder #plan {
+    grid-row: auto;
+    position: relative;
+    top: auto;
+    grid-column: auto;
+  }
+  .finder:not(.filtered):not(.guided) #plan {
+    grid-row: 2;
+  }
+  .lookup {
+    padding-top: 0;
+  }
+  .map-frame {
+    max-height: none;
+  }
+  #plan {
+    gap: 0.6rem;
+  }
+  .portal-map {
+    max-height: 17rem;
+  }
+  .portal-map svg {
+    min-width: 0;
+    height: auto;
+  }
+}
+@media (max-width: 580px) {
+  .lookup h1 {
+    font-size: clamp(1.86rem, 7vw, 2.3rem);
+  }
+  .lookup p {
+    font-size: 0.94rem;
+    margin-top: 0.45rem;
+  }
+  .lookup form {
+    margin-top: 0.95rem;
+    padding: 0.3rem 0.35rem 0.3rem 0.8rem;
+    gap: 0.28rem;
+    border-radius: 15px;
+  }
+  .lookup .primary {
+    padding: 0.54rem 0.75rem;
+  }
+  .map-frame {
+    border-radius: 16px;
+  }
+  .plan-head {
+    gap: 0.3rem;
+  }
+  .plan-head h2 {
+    font-size: 1.04rem;
+  }
+  .plan-head p {
+    font-size: 0.82rem;
+  }
+  .plan-head .secondary {
+    padding: 0.32rem 0.6rem;
+    font-size: 0.81rem;
+    gap: 0.2rem;
+  }
+  .garden-label {
+    min-height: 25px;
+    padding: 0.12rem 0.53rem;
+    font-size: 0.76rem;
+  }
+  .map-note {
+    font-size: 0.79rem;
+    align-items: flex-start;
+  }
+  .registry-search {
+    grid-template-columns: 1fr 1fr;
+  }
+  .registry-search label:first-child {
+    grid-column: 1/-1;
+  }
+  .address > div {
+    padding-inline: 0.72rem;
+  }
+  .address dd {
+    font-size: 1.19rem;
+  }
+  .memorial-entry .secondary {
+    padding-inline: 0.15rem;
+    font-size: 0.88rem;
+  }
+  .memorial-entry small {
+    font-size: 0.82rem;
+  }
+  .start {
+    gap: 0.42rem;
+  }
+  .start button {
+    padding-inline: 0.7rem;
+    font-size: 0.86rem;
   }
 }
 @media (prefers-reduced-motion: no-preference) {
@@ -70,4 +461,97 @@ li + li {
       transform: translateY(-25px);
     }
   }
+}
+
+.register {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.register > li {
+  margin: 0;
+}
+
+.request {
+  padding-block: 1rem;
+}
+.request + .request,
+.office details {
+  border-block-start: 1px solid var(--line);
+}
+.office summary {
+  padding-block: 0.8rem;
+  font-weight: 750;
+  color: var(--accent);
+  cursor: pointer;
+}
+.office-reply {
+  padding: 0.75rem 1rem;
+  border-radius: 12px;
+  background: var(--soft);
+}
+.office-reply small {
+  color: var(--text);
+}
+.decision,
+.amendment {
+  padding: 0;
+  margin: 0;
+  min-width: 0;
+  border: none;
+}
+.decision legend,
+.amendment legend {
+  padding: 0;
+  font-weight: 750;
+}
+.decision label {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  min-height: 3rem;
+  cursor: pointer;
+}
+.decision input {
+  flex: none;
+  width: 1.25rem;
+  height: 1.25rem;
+  margin: 0;
+}
+.amendment > * + * {
+  margin-block-start: 0.8rem;
+}
+.paired {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 8rem), 1fr));
+  align-items: end;
+  gap: 1rem;
+}
+form[data-form='correction'] button,
+form[data-form='resolve'] button {
+  min-height: 3rem;
+}
+@media (max-width: 900px) {
+  .office {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 580px) {
+  .plan-head {
+    display: grid;
+    grid-template-columns: 1fr auto;
+  }
+  .plan-head .secondary {
+    font-size: 0;
+    gap: 0;
+    min-width: 44px;
+  }
+  .plan-head .secondary svg {
+    width: 22px;
+    height: 22px;
+  }
+}
+.guided .garden-label {
+  pointer-events: none;
 }

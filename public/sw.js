@@ -1,10 +1,12 @@
-const cacheName = 'cemetery-map-v2'
+const cacheName = 'cemetery-map-v4'
 const shell = [
   '/',
   '/tokens.css',
   '/style.css',
   '/workspace.css',
   '/app.js',
+  '/experience.js',
+  '/account.js',
   '/views.js',
   '/icons.js',
   '/model.js',
