@@ -26,6 +26,14 @@ Choose **Sign in → Create account** and save your recovery code. Use fictional
 
 Sign in and search for **Lilia Santos**. Compare both year ranges. Choose **Locate**, save a place and request a correction. Use an officer account in another browser to review the request and check visibility in the register.
 
+## Install and navigate
+
+Filter the register by garden, zoom in on the illustrated map and follow a route from either gate. Officers can filter the register and review corrections alongside it.
+
+Choose **Install** in the header for installation or browser instructions. A phone uses bottom navigation with the same destinations as desktop. The PWA can open its offline screen without a connection. Shared records require connectivity.
+
+Administrators can use **Account → Manage access** to find requests, review assigned roles, manage suspensions and inspect the activity log.
+
 ## Shared evaluation
 
 The default server uses SQLite. Cloudflare Pages uses a separate D1 database with the same API. Sign in on a second device to continue. The installable PWA caches the application shell. Account data and shared updates require connectivity. Set `DEMO=1` on a separate local origin for a browser-only walkthrough with sample administrator access.
