@@ -1,4 +1,4 @@
-const cacheName = 'cemetery-map-v2'
+const cacheName = 'cemetery-map-v3'
 const shell = [
   '/',
   '/tokens.css',

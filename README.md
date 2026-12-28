@@ -43,6 +43,17 @@ Open [the local app](http://127.0.0.1:4181). You can also extract the release ZI
 
 ## Try the workflow
 
+### Distinguish two saved places
+
+Search for **Lilia Santos**. Choose **Locate** and **Save place** for each match. Open **Saved places** to compare dates and plots.
+
+<p align="center">
+  <a href="docs/navigation-feedback.png"><img src="docs/navigation-feedback.png" width="310" alt="Himbing highlights Saved places above two fictional Lilia Santos records in Acacia and Dama."></a><br>
+  <sub>Use the dates and garden to identify the right record before choosing Locate.</sub>
+</p>
+
+Switch sections with a tap or use **Tab** and **Enter**. The selected icon lifts slightly while its label stays in place. With reduced motion enabled, the icon stays still. The underline marks the current section and the focus ring follows the keyboard.
+
 ### Find the right Lilia Santos
 
 Search for **Lilia Santos**. Compare the dates, choose **Locate** beside **1943–2017** and set **Start at** to **North**.
