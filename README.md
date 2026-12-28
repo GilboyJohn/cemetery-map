@@ -26,7 +26,7 @@
 
 Visitors can compare public records, choose a gate and bookmark a plot on their device. Office staff can update the register and control which plots appear in search.
 
-A **Maskariño Foundation Incorporated** project. This early release is for evaluation with fictional records only.
+Himbing is a **Maskariño Foundation Incorporated** project maintained by [Gilbert John Maskarino](https://github.com/GilboyJohn). This early release is for evaluation with fictional records only.
 
 ## Quickstart
 
