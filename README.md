@@ -76,6 +76,10 @@ The optional server provides a central SQLite workspace, server-side permissions
 
 The two gate coordinates are illustrative. GPS only suggests the nearest sample entrance within 600 metres with reported accuracy of 100 metres or better. The route starts at the gate. Field navigation requires surveyed coordinates, verified paths, accessibility information, a publication policy and an authorized municipal register.
 
+### Check an accessible path before a survey
+
+In the source checkout run `node examples/check-route.js examples/illustrative-layout.json north p0`. The local checker selects **walk → ramp**, a 36 m route around closed paths and steps. The [layout file guide](docs/layout.md) explains how to test a closure and why the route stays unverified. The visitor map still uses the illustrative layout.
+
 ## Documentation
 
 - [Operator guide](docs/OPERATIONS.md) · [Workflow research](replica/recon.md) · [Feature matrix](replica/features.csv)
