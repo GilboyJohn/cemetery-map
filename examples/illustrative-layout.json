@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "gates": [
+    { "id": "north", "lat": 7.1001, "lon": 125.6001 },
+    { "id": "south", "lat": 7.0998, "lon": 125.6003 }
+  ],
+  "junctions": ["pond", "acacia", "dama"],
+  "segments": [
+    { "id": "steps", "from": "north", "to": "acacia", "metres": 20, "stepFree": false },
+    { "id": "walk", "from": "north", "to": "pond", "metres": 24, "stepFree": true },
+    { "id": "ramp", "from": "pond", "to": "acacia", "metres": 12, "stepFree": true },
+    { "id": "shortcut", "from": "north", "to": "acacia", "metres": 16, "stepFree": true },
+    { "id": "lane", "from": "pond", "to": "dama", "metres": 15, "stepFree": true },
+    { "id": "southpath", "from": "south", "to": "dama", "metres": 17, "stepFree": true }
+  ],
+  "closures": ["shortcut"],
+  "plots": [
+    { "id": "p0", "at": "acacia" },
+    { "id": "p3", "at": "dama" }
+  ]
+}
